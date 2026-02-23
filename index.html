@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Persona Research & Consulting</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,900;1,900&family=Montserrat:wght@200;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --midnight: #2e1a47; 
+            --warm-ivory: #f7f3ee; 
+            --sand-gold: #bca37a; 
+            --charcoal-soft: #333333;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--warm-ivory);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--charcoal-soft);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        header {
+            padding: 4vh 5%;
+            border-bottom: 1px solid rgba(46, 26, 71, 0.08);
+            text-align: center;
+        }
+
+        .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(20px, 4.5vw, 42px);
+            font-weight: 900;
+            line-height: 1.1;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            white-space: nowrap; 
+            color: var(--midnight);
+        }
+
+        main {
+            flex: 1; 
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 5%;
+            align-items: center;
+            gap: 80px;
+        }
+
+        .info-side {
+            padding-right: 40px;
+            border-right: 1px solid rgba(46, 26, 71, 0.1);
+        }
+
+        .tagline {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--sand-gold);
+            font-weight: 900; 
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .instruction-text {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 17px; 
+            line-height: 1.6;
+            opacity: 0.7;
+            max-width: 350px;
+        }
+
+        .form-side {
+            width: 100%;
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .login-form {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .input-group {
+            margin-bottom: 30px; 
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 11px; 
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .input-group input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid rgba(46, 26, 71, 0.2); 
+            padding: 12px 0; 
+            font-size: 18px; 
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: var(--midnight);
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-bottom: 2px solid var(--midnight);
+        }
+
+        .btn-luxury {
+            background: var(--midnight);
+            color: white;
+            border: none;
+            padding: 22px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.4s;
+            margin-top: 10px;
+        }
+
+        .btn-luxury:hover {
+            background: var(--sand-gold);
+            color: var(--midnight);
+        }
+
+        footer {
+            padding: 3vh 5%;
+            background: #fff;
+            border-top: 1px solid rgba(46, 26, 71, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-highlight {
+            font-size: 11px;
+            font-weight: 900; 
+            letter-spacing: 2px;
+        }
+
+        .wa-footer {
+            color: var(--midnight);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 900;
+            border-bottom: 2px solid var(--sand-gold);
+        }
+
+        @media (max-width: 850px) {
+            body { height: auto; overflow: auto; }
+            main { 
+                grid-template-columns: 1fr; 
+                padding: 40px 10%;
+                gap: 40px;
+                text-align: center;
+            }
+            .info-side { border-right: none; border-bottom: 1px solid rgba(46, 26, 71, 0.1); padding: 0 0 30px 0; }
+            .form-side { justify-content: center; }
+            .brand-name { white-space: normal; font-size: 26px; }
+            footer { flex-direction: column; gap: 15px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1 class="brand-name">Persona Research & Consulting</h1>
+</header>
+
+<main>
+    <div class="info-side">
+        <span class="tagline">Portal Asesmen</span>
+        <p class="instruction-text">Silakan masukkan kredensial Anda untuk mengakses latihan soal Tes Kecermatan.</p>
+    </div>
+
+    <div class="form-side">
+        <form class="login-form" onsubmit="return checkLogin(event)">
+            <div class="input-group">
+                <label>Nama Pengguna (Username)</label>
+                <input type="text" id="username" placeholder="Masukkan username" required>
+            </div>
+            
+            <div class="input-group">
+                <label>Kata Sandi (Password)</label>
+                <input type="password" id="password" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn-luxury">Masuk Portal</button>
+        </form>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-highlight">BERLAKU 7 HARI</div>
+    <a href="https://wa.me/6287742515786" class="wa-footer">WA: 0877 4251 5786</a>
+</footer>
+
+<script>
+function checkLogin(event) {
+    event.preventDefault();
+    const user = document.getElementById("username").value;
+    const pass = document.getElementById("password").value;
+    
+    // Kredensial yang diperbarui
+    const correctUser = "jihanjuls";
+    const correctPass = "jihanjuls375014";
+
+    if(user === correctUser && pass === correctPass){
+        window.location.href = "huruf3fix.html";
+        return false;
+    } else {
+        alert("Username atau Password salah.");
+        return false;
+    }
+}
+</script>
+
+</body>
+</html>
